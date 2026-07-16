@@ -45,7 +45,7 @@ class MyApp extends StatelessWidget {
         '/login': (context) => const LoginScreen(),
         '/otp': (context) => const OtpScreen(),
         '/home': (context) => const HomeScreen(),
-        // '/details': (context) => const ProductDetailsScreen(),
+        '/details': (context) => const ProductDetailsScreen(),
       },
     );
   }
