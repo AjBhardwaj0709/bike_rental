@@ -63,109 +63,112 @@ class _OtpScreenState extends State<OtpScreen> {
           padding: const EdgeInsets.all(24),
           child: Form(
             key: formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                const SizedBox(height: 30),
-
-                const CircleAvatar(
-                  radius: 45,
-                  backgroundColor: Color(0xffE8F1FF),
-                  child: Icon(Icons.lock_outline, size: 45, color: Colors.blue),
-                ),
-
-                const SizedBox(height: 25),
-
-                const Text(
-                  "Verify OTP",
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-                ),
-
-                const SizedBox(height: 10),
-
-                Text(
-                  "OTP sent to +91 $mobile",
-                  style: const TextStyle(color: Colors.grey, fontSize: 16),
-                ),
-
-                const SizedBox(height: 35),
-
-                TextFormField(
-                  controller: otpController,
-                  keyboardType: TextInputType.number,
-                  maxLength: 4,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 24,
-                    letterSpacing: 10,
-                    fontWeight: FontWeight.bold,
+            child: SingleChildScrollView(
+              scrollDirection: Axis.vertical,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const SizedBox(height: 30),
+              
+                  const CircleAvatar(
+                    radius: 45,
+                    backgroundColor: Color(0xffE8F1FF),
+                    child: Icon(Icons.lock_outline, size: 45, color: Colors.blue),
                   ),
-                  decoration: InputDecoration(
-                    hintText: "1234",
-                    counterText: "",
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+              
+                  const SizedBox(height: 25),
+              
+                  const Text(
+                    "Verify OTP",
+                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                  ),
+              
+                  const SizedBox(height: 10),
+              
+                  Text(
+                    "OTP sent to +91 $mobile",
+                    style: const TextStyle(color: Colors.grey, fontSize: 16),
+                  ),
+              
+                  const SizedBox(height: 35),
+              
+                  TextFormField(
+                    controller: otpController,
+                    keyboardType: TextInputType.number,
+                    maxLength: 4,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 24,
+                      letterSpacing: 10,
+                      fontWeight: FontWeight.bold,
                     ),
-                  ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return "Enter OTP";
-                    }
-
-                    if (value.length != 4) {
-                      return "Enter 4 digit OTP";
-                    }
-
-                    return null;
-                  },
-                ),
-
-                const SizedBox(height: 15),
-
-                const Text(
-                  "Demo OTP : 1234",
-                  style: TextStyle(
-                    color: Colors.red,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-
-                const SizedBox(height: 40),
-
-                SizedBox(
-                  width: double.infinity,
-                  height: 55,
-                  child: ElevatedButton(
-                    onPressed: isLoading ? null : verifyOtp,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue,
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
+                    decoration: InputDecoration(
+                      hintText: "1234",
+                      counterText: "",
+                      border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    child: isLoading
-                        ? const CircularProgressIndicator(color: Colors.white)
-                        : const Text(
-                            "Verify OTP",
-                            style: TextStyle(fontSize: 18),
-                          ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return "Enter OTP";
+                      }
+              
+                      if (value.length != 4) {
+                        return "Enter 4 digit OTP";
+                      }
+              
+                      return null;
+                    },
                   ),
-                ),
-
-                const Spacer(),
-
-                TextButton(
-                  onPressed: () {
-                    otpController.clear();
-
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text("Demo OTP is 1234")),
-                    );
-                  },
-                  child: const Text("Resend OTP"),
-                ),
-              ],
+              
+                  const SizedBox(height: 15),
+              
+                  const Text(
+                    "Demo OTP : 1234",
+                    style: TextStyle(
+                      color: Colors.red,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+              
+                  const SizedBox(height: 40),
+              
+                  SizedBox(
+                    width: double.infinity,
+                    height: 55,
+                    child: ElevatedButton(
+                      onPressed: isLoading ? null : verifyOtp,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.blue,
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      child: isLoading
+                          ? const CircularProgressIndicator(color: Colors.white)
+                          : const Text(
+                              "Verify OTP",
+                              style: TextStyle(fontSize: 18),
+                            ),
+                    ),
+                  ),
+              
+                  const SizedBox(height: 30,),
+              
+                  TextButton(
+                    onPressed: () {
+                      otpController.clear();
+              
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text("Demo OTP is 1234")),
+                      );
+                    },
+                    child: const Text("Resend OTP"),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

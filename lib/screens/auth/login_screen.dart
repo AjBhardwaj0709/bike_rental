@@ -121,15 +121,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
 
-                const SizedBox(height: 20),
-
-                const Text(
-                  "Demo OTP : 1234",
-                  style: TextStyle(
-                    color: Colors.red,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+             
 
                 const Spacer(),
               ],
